@@ -165,6 +165,10 @@ A few dashboard steps lock the site down further against bot abuse and spam:
 
 Resource Base is an independent directory. Listed resources are the property of their respective owners and are linked for discovery; inclusion does not imply any affiliation or endorsement. Company information is compiled from public sources, may be out of date, and does not mean a company is currently hiring — companies can request corrections or removal at any time.
 
+## License
+
+The code is released under the [MIT License](./LICENSE). Listed resources, company names and logos, and the CVs people share belong to their owners.
+
 ## Feedback & contact
 
 - **Want to add a resource or company, or fix a listing?** Do it on the site: [submit a resource](https://resource-base.com/submit/resource), [submit a company](https://resource-base.com/submit/company), or use the **Suggest** button on any resource or company page. You need a free account; every contribution is reviewed and published automatically on approval. Suggestions opened as GitHub issues aren't added.
