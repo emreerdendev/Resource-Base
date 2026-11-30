@@ -106,7 +106,7 @@ function Avatar({ src, name }: { src: string | null; name: string }) {
     <span className="grid size-5 shrink-0 place-items-center overflow-hidden rounded-full bg-muted text-[10px] font-medium">
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" referrerPolicy="no-referrer" className="size-full object-cover" />
+        <img loading="lazy" decoding="async" src={src} alt="" referrerPolicy="no-referrer" className="size-full object-cover" />
       ) : (
         initial(name)
       )}

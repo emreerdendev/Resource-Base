@@ -180,7 +180,7 @@ export function MySubmissions({ categories }: { categories: Category[] }) {
             <Building2 className="size-5 text-muted-foreground" />
           ) : icon ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={icon} alt="" className="size-5" loading="lazy" />
+            <img decoding="async" src={icon} alt="" className="size-5" loading="lazy" />
           ) : null}
         </span>
         <span className="min-w-0 flex-1">
@@ -442,6 +442,7 @@ function SubmissionDialog({
                 {s.url && favicon(s.url) ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
+                    decoding="async"
                     src={favicon(s.url)}
                     alt=""
                     className="size-5"

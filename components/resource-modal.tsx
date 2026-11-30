@@ -189,7 +189,7 @@ export function ResourceModal({
           <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-border bg-muted/50">
             {icon ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={icon} alt="" className="size-6" loading="lazy" />
+              <img decoding="async" src={icon} alt="" className="size-6" loading="lazy" />
             ) : null}
           </span>
           <div className="min-w-0 flex-1">
@@ -435,7 +435,7 @@ export function ResourceModal({
               >
                 {contributor.avatar_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <img decoding="async"
                     src={contributor.avatar_url}
                     alt={contributor.username}
                     referrerPolicy="no-referrer"

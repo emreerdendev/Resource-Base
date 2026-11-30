@@ -87,8 +87,8 @@ export interface Resource {
  * of the page). lib/expand-resources.ts turns it back into a Resource.
  */
 export type CompactResource = Omit<Resource, 'categories' | 'tags'> & {
-  categoryIds: string[] | null
-  tagIds: string[] | null
+  categoryIds?: string[] | null
+  tagIds?: string[] | null
 }
 
 export interface Category {

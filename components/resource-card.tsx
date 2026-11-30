@@ -65,7 +65,7 @@ export function ResourceCard({ resource }: { resource: Resource }) {
           <span className="relative z-10 grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg bg-muted/50">
             {icon ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={icon} alt="" className="size-5" loading="lazy" />
+              <img decoding="async" src={icon} alt="" className="size-5" loading="lazy" />
             ) : null}
           </span>
 

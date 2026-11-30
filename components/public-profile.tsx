@@ -97,7 +97,7 @@ export function PublicProfileView({
           <span className="grid size-full place-items-center overflow-hidden rounded-full border border-border bg-muted">
             {profile.avatar_url ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={profile.avatar_url} alt={profile.username} className="size-full object-cover" />
+              <img decoding="async" src={profile.avatar_url} alt={profile.username} className="size-full object-cover" />
             ) : (
               initial(profile.full_name || profile.username)
             )}

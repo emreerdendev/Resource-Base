@@ -77,7 +77,7 @@ export function ProfileAvatarField({
       >
         {shown ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={shown} alt="" referrerPolicy="no-referrer" className="size-full object-cover" />
+          <img decoding="async" src={shown} alt="" referrerPolicy="no-referrer" className="size-full object-cover" />
         ) : (
           initial(name)
         )}

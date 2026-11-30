@@ -30,6 +30,7 @@ export function CompanyLogo({
       {icon && !failed ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
+          decoding="async"
           src={icon}
           alt=""
           loading="lazy"

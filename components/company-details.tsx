@@ -287,7 +287,7 @@ export function AddedByLink({ userId, onNavigate }: { userId: string; onNavigate
     >
       {who.avatar_url ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={who.avatar_url} alt="" referrerPolicy="no-referrer" className="size-4 rounded-full object-cover" />
+        <img loading="lazy" decoding="async" src={who.avatar_url} alt="" referrerPolicy="no-referrer" className="size-4 rounded-full object-cover" />
       ) : null}
       {t("card.addedBy", { username: who.username })}
     </Link>

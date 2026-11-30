@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ogImage, shareMeta } from "@/lib/og";
 import { BrowseClient } from "@/components/browse-client";
 import { HomeIntro } from "@/components/home-intro";
+import { slimResources } from "@/lib/expand-resources";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import {
   allCategoriesQuery,
@@ -28,7 +29,7 @@ export default async function ResourcesPage() {
 
   return (
     <BrowseClient
-      resources={resources}
+      resources={slimResources(resources)}
       categories={categories}
       tags={tags}
       basePath="/resources"

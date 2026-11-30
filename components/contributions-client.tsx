@@ -73,7 +73,7 @@ export function ContributionsClient() {
                   <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-muted font-medium">
                     {c.avatar_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={c.avatar_url} alt="" referrerPolicy="no-referrer" className="size-full object-cover" />
+                      <img loading="lazy" decoding="async" src={c.avatar_url} alt="" referrerPolicy="no-referrer" className="size-full object-cover" />
                     ) : (
                       initial(c.full_name || c.username)
                     )}

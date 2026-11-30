@@ -155,7 +155,7 @@ export function ResourceDetail({ resource }: { resource: ResourceWithRelated }) 
         <span className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-border bg-muted/50">
           {icon ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={icon} alt="" className="size-7" loading="lazy" />
+            <img decoding="async" src={icon} alt="" className="size-7" loading="lazy" />
           ) : null}
         </span>
         <div className="min-w-0 flex-1">
@@ -335,6 +335,8 @@ export function ResourceDetail({ resource }: { resource: ResourceWithRelated }) 
             {contributor.avatar_url ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
+                loading="lazy"
+                decoding="async"
                 src={contributor.avatar_url}
                 alt={contributor.username}
                 referrerPolicy="no-referrer"

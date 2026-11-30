@@ -79,7 +79,7 @@ export function UserMenu() {
           <span className="grid size-full place-items-center overflow-hidden rounded-full border border-border bg-muted">
             {showAvatar ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <img decoding="async"
                 src={avatar}
                 alt=""
                 referrerPolicy="no-referrer"

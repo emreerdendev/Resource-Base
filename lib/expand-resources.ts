@@ -16,3 +16,18 @@ export function expandResources(list: CompactResource[], categories: Category[],
     tags: (tagIds ?? []).flatMap((id) => tgs.get(id) ?? []),
   }));
 }
+
+/**
+ * Drop what a missing field already says — nulls, empty lists, `featured:
+ * false` and the normal link status "ok" — from the list a page ships.
+ */
+export function slimResources(list: CompactResource[]): CompactResource[] {
+  const isDefault = (key: string, value: unknown) =>
+    value === null ||
+    value === false ||
+    (Array.isArray(value) && value.length === 0) ||
+    (key === "linkStatus" && value === "ok");
+  return list.map(
+    (r) => Object.fromEntries(Object.entries(r).filter(([k, v]) => !isDefault(k, v))) as CompactResource,
+  );
+}
