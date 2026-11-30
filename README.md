@@ -1,5 +1,10 @@
 # Resource Base
 
+[![Website](https://img.shields.io/badge/website-resource--base.com-694ce6)](https://resource-base.com)
+[![GitHub stars](https://img.shields.io/github/stars/emreerdendev/Resource-Base?style=flat&color=694ce6)](https://github.com/emreerdendev/Resource-Base/stargazers)
+[![Discord](https://img.shields.io/badge/Discord-PSIBS!-5865F2?logo=discord&logoColor=white)](https://discord.gg/2C8pYMVAw5)
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-047857)](https://github.com/sponsors/emreerdendev)
+
 A free, searchable **directory of companies** — with the emails, career pages and LinkedIn links you need to apply to each — plus a curated directory of the best resources for **development**, **design**, and anything else worth collecting. Save companies, track every application from "saved" to "offer" with private notes, browse ~500 hand-picked tools across a multi-level category and tag taxonomy, save favorites and suggest improvements. Built as a real, production application in **5 languages** with full control over design and data.
 
 ![Resource Base](./thumbnail/Resource-Base.png)
@@ -32,9 +37,19 @@ A free, searchable **directory of companies** — with the emails, career pages 
 - **Submitting & suggesting** (resources, fixes and companies) never touch the live directory directly. Your contribution is stored as a moderated submission; an editor reviews it, and on approval the change is applied to the resource automatically and you're notified.
 - **Content updates go live without a redeploy** — a CMS webhook revalidates just the affected pages on demand: an edited resource or company refreshes its own page and the lists showing it, not the whole site.
 
+## Pages
+
+| Page | What it is |
+| --- | --- |
+| [Resources](https://resource-base.com/resources) · [Categories](https://resource-base.com/categories) | The resource directory |
+| [Companies](https://resource-base.com/companies) | Companies and how to apply to each |
+| [CVs](https://resource-base.com/cvs) | CVs shared by the community |
+| [Guides](https://resource-base.com/guides) · [FAQ](https://resource-base.com/faq) · [About](https://resource-base.com/about) | Help and background |
+| [Contributions](https://resource-base.com/contributions) · [Changelog](https://resource-base.com/changelog) | Who helped and what's new |
+
 ## Languages
 
-The entire interface is available in **English, Turkish, Spanish, French and German**, switchable from the header. Your choice is remembered.
+The entire interface is available in **English, Turkish, Spanish, French and German**, switchable from the header. Your choice is remembered. Guides and the changelog are in English.
 
 ## Tech stack
 
@@ -154,6 +169,8 @@ Resource Base is an independent directory. Listed resources are the property of 
 
 - **Want to add a resource or company, or fix a listing?** Do it on the site: [submit a resource](https://resource-base.com/submit/resource), [submit a company](https://resource-base.com/submit/company), or use the **Suggest** button on any resource or company page. You need a free account; every contribution is reviewed and published automatically on approval. Suggestions opened as GitHub issues aren't added.
 - **Found a bug?** [Open an issue](../../issues/new/choose) — issues are for bugs and other project matters.
+- **Want to chat?** Join the [PSIBS! Discord community](https://discord.gg/2C8pYMVAw5).
+- **Want to support the project?** Star the repo, [sponsor it on GitHub](https://github.com/sponsors/emreerdendev) or [buy me a coffee](https://www.buymeacoffee.com/emreerdendev).
 - **Anything else?** Email **emreerden@pm.me** or visit [emreerden.dev](https://emreerden.dev).
 
 ---
