@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { shareMeta } from "@/lib/og";
+import { ogImage, shareMeta } from "@/lib/og";
 import { CvsClient } from "@/components/cvs-client";
 
 const DESCRIPTION =
@@ -8,7 +8,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "CVs",
   description: DESCRIPTION,
-  ...shareMeta("CVs", DESCRIPTION, "/cvs"),
+  ...shareMeta("CVs", DESCRIPTION, "/cvs", ogImage("cvs", "CVs")),
 };
 
 // Static shell (intro in the HTML); the listing loads from the edge-cached

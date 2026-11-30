@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { shareMeta } from "@/lib/og";
+import { ogImage, shareMeta } from "@/lib/og";
 import { CompaniesClient } from "@/components/companies-client";
 import { CompaniesIntro } from "@/components/companies-intro";
 import type { Company } from "@/lib/types";
@@ -12,7 +12,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "Companies",
   description: DESCRIPTION,
-  ...shareMeta("Companies", DESCRIPTION, "/companies"),
+  ...shareMeta("Companies", DESCRIPTION, "/companies", ogImage("companies", "Companies")),
 };
 
 /**

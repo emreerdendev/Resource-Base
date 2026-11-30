@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { shareMeta } from "@/lib/og";
+import { ogImage, shareMeta } from "@/lib/og";
 import { BrowseClient } from "@/components/browse-client";
 import { HomeIntro } from "@/components/home-intro";
 import { sanityFetch } from "@/sanity/lib/fetch";
@@ -16,7 +16,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "Resources",
   description: DESCRIPTION,
-  ...shareMeta("Resources", DESCRIPTION, "/resources"),
+  ...shareMeta("Resources", DESCRIPTION, "/resources", ogImage("resources", "Resources")),
 };
 
 export default async function ResourcesPage() {
