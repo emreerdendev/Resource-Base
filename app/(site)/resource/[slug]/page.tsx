@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ResourceDetail } from "@/components/resource-detail";
 import { siteUrl, siteName } from "@/lib/site";
-import { jsonLd } from "@/lib/json-ld";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumb } from "@/lib/schema";
 import { OG_IMAGE } from "@/lib/og";
 import { loadResource } from "./data";
 
@@ -63,12 +64,16 @@ export default async function ResourcePage({
     mainEntity: { "@type": "WebSite", name: resource.name, url: resource.url },
   };
 
+  const category = resource.categories?.[0];
+  const trail = breadcrumb([
+    { name: "Resources", path: "/resources" },
+    ...(category ? [{ name: category.title, path: `/category/${category.slug}` }] : []),
+    { name: resource.name, path: `/resource/${slug}` },
+  ]);
+
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }}
-      />
+      <JsonLd data={[structuredData, trail]} />
       <ResourceDetail resource={resource} />
     </>
   );

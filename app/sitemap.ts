@@ -6,6 +6,7 @@ import {
   resourceSlugsQuery,
   tagSlugsQuery,
 } from "@/sanity/lib/queries";
+import { GUIDES } from "@/lib/content/guides";
 import { siteUrl } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -17,7 +18,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   // Site order: Resources → Companies → CVs.
-  const staticPaths = ["", "/resources", "/categories", "/companies", "/cvs", "/privacy", "/terms"];
+  const staticPaths = [
+    "",
+    "/resources",
+    "/categories",
+    "/companies",
+    "/cvs",
+    "/about",
+    "/faq",
+    "/guides",
+    ...GUIDES.map((g) => `/guides/${g.slug}`),
+    "/changelog",
+    "/privacy",
+    "/terms",
+  ];
 
   return [
     ...staticPaths.map((p) => ({

@@ -13,7 +13,8 @@ import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import { NavLink as Link } from "@/components/nav-link";
 import { notFound } from "next/navigation";
-import { jsonLd } from "@/lib/json-ld";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumb } from "@/lib/schema";
 import { shareMeta } from "@/lib/og";
 
 /**
@@ -81,19 +82,28 @@ export default async function CategoryPage({
     "@type": "CollectionPage",
     name: category.title,
     url: `${siteUrl}/category/${slug}`,
-    hasPart: category.resources.slice(0, 50).map((r) => ({
-      "@type": "WebPage",
-      name: r.name,
-      url: r.url,
-    })),
+    description: category.description ?? undefined,
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: category.resources.length,
+      itemListElement: category.resources.slice(0, 50).map((r, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: r.name,
+        url: `${siteUrl}/resource/${r.slug}`,
+      })),
+    },
   };
+
+  const trail = breadcrumb([
+    { name: "Resources", path: "/resources" },
+    ...(parent ? [{ name: parent.title, path: `/category/${parent.slug}` }] : []),
+    { name: category.title, path: `/category/${slug}` },
+  ]);
 
   return (
     <div className="mx-auto max-w-4xl">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }}
-      />
+      <JsonLd data={[structuredData, trail]} />
 
       <nav className="mb-6 flex items-center gap-1 text-sm text-muted-foreground">
         <Link href="/resources" className="hover:text-foreground">
@@ -127,6 +137,10 @@ export default async function CategoryPage({
           </p>
         </div>
       </div>
+
+      {category.description && (
+        <p className="mb-8 text-sm leading-relaxed text-muted-foreground">{category.description}</p>
+      )}
 
       {children.length > 0 && (
         <div className="mb-8 flex flex-wrap gap-2">

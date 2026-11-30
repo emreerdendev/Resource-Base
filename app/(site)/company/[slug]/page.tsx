@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { CompanyPageView } from "@/components/company-page";
 import { rankRelatedCompanies } from "@/lib/company-utils";
 import { siteName, siteUrl } from "@/lib/site";
-import { jsonLd } from "@/lib/json-ld";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumb } from "@/lib/schema";
 import { OG_IMAGE } from "@/lib/og";
 import { loadCompany } from "./data";
 
@@ -62,12 +63,14 @@ export default async function CompanyPage({
     email: company.emails[0] ?? undefined,
   };
 
+  const trail = breadcrumb([
+    { name: "Companies", path: "/companies" },
+    { name: company.name, path: `/company/${slug}` },
+  ]);
+
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }}
-      />
+      <JsonLd data={[structuredData, trail]} />
       <CompanyPageView company={company} />
     </>
   );

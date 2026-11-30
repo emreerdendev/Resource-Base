@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
 import { HomeOnboarding } from "@/components/home-onboarding";
 import { shareMeta } from "@/lib/og";
+import { organization, person, website } from "@/lib/schema";
 import { siteDescription } from "@/lib/site";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { homeCountsQuery } from "@/sanity/lib/queries";
@@ -19,10 +21,13 @@ export default async function HomePage() {
   });
 
   return (
-    <HomeOnboarding
-      companies={counts.companies}
-      resources={counts.resources}
-      categories={counts.categories}
-    />
+    <>
+      <JsonLd data={[website, organization, person]} />
+      <HomeOnboarding
+        companies={counts.companies}
+        resources={counts.resources}
+        categories={counts.categories}
+      />
+    </>
   );
 }
