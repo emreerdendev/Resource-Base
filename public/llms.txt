@@ -1,0 +1,36 @@
+# Resource Base
+
+> Free, community-maintained directory of resources for development, design and more, companies with how to apply to each, and CVs shared by the community. Made by Emre Erden (https://emreerden.dev).
+
+- Free to use, with no paid plan and no paid placement.
+- Browsing resources and companies needs no account. A free account is needed to open CVs, save favorites, track applications and send suggestions.
+- Every contribution is reviewed before it is published. Links are checked daily.
+- Source code: https://github.com/emreerdendev/Resource-Base
+- Interface languages: English, Turkish, German, French and Spanish.
+
+## Directories
+
+- [Resources](https://resource-base.com/resources): tools, libraries, courses and references, filterable by category, tag, pricing and language.
+- [Categories](https://resource-base.com/categories): every resource category.
+- [Companies](https://resource-base.com/companies): companies with their application emails, career pages and LinkedIn, filterable by city, work model, application channel and sector.
+- [CVs](https://resource-base.com/cvs): CVs shared by their owners, filterable by field, seniority, language and technology.
+
+## Guides
+
+- [How to Apply to Companies Directly](https://resource-base.com/guides/apply-to-companies-directly)
+- [How to Track Your Job Applications](https://resource-base.com/guides/track-job-applications)
+- [How to Improve Your CV Using Real Examples](https://resource-base.com/guides/learn-from-cv-examples)
+- [How to Find Good Free Developer Resources](https://resource-base.com/guides/find-free-developer-resources)
+- [How to Suggest a Resource or Company](https://resource-base.com/guides/suggest-a-resource-or-company)
+
+## About
+
+- [About](https://resource-base.com/about)
+- [FAQ](https://resource-base.com/faq)
+- [Changelog](https://resource-base.com/changelog)
+- [Privacy Policy](https://resource-base.com/privacy)
+
+## Optional
+
+- [Sitemap](https://resource-base.com/sitemap.xml)
+- [Terms of Service](https://resource-base.com/terms)
