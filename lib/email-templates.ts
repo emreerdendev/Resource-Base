@@ -4,6 +4,7 @@
 const BRAND = "Resource Base";
 const ACCENT = "#694ce6";
 const SITE = "https://resource-base.com";
+const REPO = "https://github.com/emreerdendev/Resource-Base";
 const DISCORD = "https://discord.gg/2C8pYMVAw5";
 
 function shell(opts: {
@@ -113,10 +114,13 @@ export function approvalEmail(opts: { kind: "resource" | "company"; name: string
   const heading = opts.kind === "company" ? "Your company suggestion was approved" : "Your resource was approved";
   const live = `“${name}” is now live in the ${BRAND} directory. Thanks for contributing — it counts toward your contributor badge.`;
   // What to do next: each a short line with a link.
+  const shareUrl = `https://x.com/intent/post?text=${encodeURIComponent(`${name} on ${BRAND}`)}&url=${encodeURIComponent(opts.url)}`;
   const next = [
+    { title: "Share it", body: `Let others find the ${what} you added.`, label: "Share on X", url: shareUrl },
     { title: "You're on the Contributions page", body: "See everyone who helps build the directory.", label: "View contributors", url: `${SITE}/contributions` },
     { title: "Share your CV", body: "Upload it to your profile so others can find and learn from it.", label: "Upload your CV", url: `${SITE}/profile/edit?tab=cv` },
     { title: "Know another gem?", body: "Every approved suggestion counts toward your next badge tier.", label: "Suggest a resource", url: `${SITE}/submit/resource` },
+    { title: "Enjoying Resource Base?", body: "A star helps more people discover the project.", label: "Star on GitHub", url: REPO },
   ];
   const extra = `<p style="margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#7c7790;">What's next</p>
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid rgba(255,255,255,0.08);border-radius:12px;">
@@ -125,7 +129,7 @@ export function approvalEmail(opts: { kind: "resource" | "company"; name: string
                       (n, i) => `<tr><td style="padding:14px 16px;${i ? "border-top:1px solid rgba(255,255,255,0.08);" : ""}">
                     <p style="margin:0 0 2px;font-size:14px;font-weight:600;color:#ffffff;">${n.title}</p>
                     <p style="margin:0 0 6px;font-size:13px;line-height:1.5;color:#b8b3c7;">${n.body}</p>
-                    <a href="${n.url}" style="font-size:13px;font-weight:600;color:#a593ff;text-decoration:none;">${n.label} →</a>
+                    <a href="${escapeHtml(n.url)}" style="font-size:13px;font-weight:600;color:#a593ff;text-decoration:none;">${n.label} →</a>
                   </td></tr>`,
                     )
                     .join("")}

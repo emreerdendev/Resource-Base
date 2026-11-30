@@ -10,6 +10,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { IconInput } from "@/components/ui/icon-input";
 import { PricingSelect } from "@/components/pricing-select";
 import { FormField } from "@/components/form-field";
+import { SharePrompt } from "@/components/share-prompt";
+import { track } from "@/lib/analytics";
 import { normalizeWebUrl } from "@/lib/company-input";
 import { useSubmissions } from "@/lib/submissions";
 import { fieldProps, useFormErrors } from "@/lib/use-form-errors";
@@ -24,6 +26,7 @@ export function SubmitForm({ categories }: { categories: Category[] }) {
   const id = useId();
   const { reload: reloadSubmissions } = useSubmissions();
   const [pending, setPending] = useState(false);
+  const [sent, setSent] = useState(false);
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");
   const [categoryChoice, setCategoryChoice] = useState("");
@@ -84,6 +87,8 @@ export function SubmitForm({ categories }: { categories: Category[] }) {
       }
       if (!res.ok) throw new Error(await res.text());
       toast.success(t("submit.success"));
+      track("resource_submit");
+      setSent(true);
       reloadSubmissions();
       setName("");
       setUrl("");
@@ -120,6 +125,7 @@ export function SubmitForm({ categories }: { categories: Category[] }) {
           </Link>
         </Button>
       </div>
+      {sent && <SharePrompt />}
       <FormField id={`${id}-name`} label={t("submit.name")} required error={form.show("name")}>
         <IconInput
           {...fieldProps(`${id}-name`, form.show("name"))}

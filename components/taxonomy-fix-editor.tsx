@@ -3,6 +3,7 @@
 import { useId, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Loader2, Plus, X } from "lucide-react";
+import { track } from "@/lib/analytics";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -157,6 +158,7 @@ export function TaxonomyFixEditor({
       }
       if (!res.ok) throw new Error(await res.text());
       toast.success(t("taxonomy.success"));
+      track("edit_suggest", { content_type: "resource" });
       onDone();
     } catch {
       toast.error(t("taxonomy.error"));

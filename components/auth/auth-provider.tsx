@@ -11,6 +11,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { track } from "@/lib/analytics";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { authClient, useSession } from "@/lib/auth-client";
@@ -202,6 +203,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           ? new Date(session.user.createdAt).getTime()
           : 0;
         const isNew = createdAt > 0 && Date.now() - createdAt <= 60_000;
+        track(isNew ? "sign_up" : "login");
         toast.success(t(isNew ? "auth.welcomeNew" : "auth.welcomeBack"));
       }
 

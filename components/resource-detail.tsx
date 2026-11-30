@@ -32,6 +32,7 @@ import {
 import { NavLink as Link } from "@/components/nav-link";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { track } from "@/lib/analytics";
 import { trackClick } from "@/lib/track-click";
 import { profilePath } from "@/lib/username";
 import { ContributorNote } from "@/components/contributor-note";
@@ -105,6 +106,7 @@ export function ResourceDetail({ resource }: { resource: ResourceWithRelated }) 
   }
 
   async function share() {
+    track("share", { content_type: "resource" });
     const url = window.location.href;
     // Native share sheet when available — never fall through to copy on
     // cancel (that's what made the "copied ✓" tick show after dismissing).

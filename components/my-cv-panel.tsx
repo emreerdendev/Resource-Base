@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useState } from "react";
 import { NavLink as Link } from "@/components/nav-link";
 import { toast } from "sonner";
 import { CheckCircle2, Clock, EyeOff, FileText, Heart, Loader2, Send, Upload, XCircle } from "lucide-react";
+import { track } from "@/lib/analytics";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/components/auth/auth-provider";
 import { FormField } from "@/components/form-field";
@@ -310,6 +311,7 @@ function CvUploadForm({
         return;
       }
       toast.success(t("myCv.success"));
+      track("cv_upload");
       await onDone();
     } catch {
       toast.error(t("myCv.error.generic"));

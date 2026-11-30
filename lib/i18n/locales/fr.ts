@@ -74,7 +74,9 @@ export const fr = {
   },
 
   home: {
-    onboardBadge: "Gratuit et maintenu par la communauté",
+    trustFree: "Gratuit",
+    trustOpenSource: "Open source",
+    trustCommunity: "Organisé par la communauté",
     onboardTitleLead: "Ressources, entreprises et CV",
     onboardTitleHighlight: "dans un seul annuaire.",
     onboardSubtitle: "Resource Base recense des ressources choisies pour le développement, le design et plus encore, des entreprises avec la façon de postuler chez chacune, et des CV partagés par la communauté. Tout est consultable gratuitement.",
@@ -438,6 +440,11 @@ export const fr = {
 
   contributorNote: {
     title: "Note du contributeur",
+  },
+
+  sharePrompt: {
+    title: "Merci pour votre contribution !",
+    body: "Le projet vous plaît ? Ajoutez une étoile sur GitHub ou partagez-le.",
   },
 
   footer: {

@@ -19,6 +19,8 @@ import {
 import { useTranslation } from "react-i18next";
 import { LinkedinIcon } from "@/components/brand-icons";
 import { FormField } from "@/components/form-field";
+import { SharePrompt } from "@/components/share-prompt";
+import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import { IconInput } from "@/components/ui/icon-input";
 import { Textarea } from "@/components/ui/textarea";
@@ -111,6 +113,7 @@ export function CompanySubmitForm({
   const router = useRouter();
   const { reload: reloadSubmissions } = useSubmissions();
   const [pending, setPending] = useState(false);
+  const [sent, setSent] = useState(false);
   const [name, setName] = useState(initialName);
   const [website, setWebsite] = useState("");
   const [careerUrl, setCareerUrl] = useState("");
@@ -260,6 +263,8 @@ export function CompanySubmitForm({
       }
       if (!res.ok) throw new Error(await res.text());
       toast.success(t("suggest.success"));
+      track("company_submit");
+      setSent(true);
       reloadSubmissions();
       reset();
       if (replaces) {
@@ -285,6 +290,7 @@ export function CompanySubmitForm({
           </Link>
         </Button>
       </div>
+      {sent && <SharePrompt />}
 
       <FormField id={`${id}-name`} label={t("suggest.name")} required error={form.show("name")}>
         <IconInput

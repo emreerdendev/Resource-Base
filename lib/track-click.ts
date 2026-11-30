@@ -1,3 +1,5 @@
+import { track } from "@/lib/analytics";
+
 const KEY = "rb:clicks";
 const WINDOW_MS = 24 * 60 * 60 * 1000;
 
@@ -19,6 +21,7 @@ export function trackClick(resourceId: string): boolean {
   try {
     localStorage.setItem(KEY, JSON.stringify(seen));
   } catch {}
+  track("resource_open");
   fetch("/api/click", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

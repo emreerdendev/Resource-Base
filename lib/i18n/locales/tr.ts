@@ -74,7 +74,9 @@ export const tr = {
   },
 
   home: {
-    onboardBadge: "Ücretsiz ve topluluk tarafından sürdürülüyor",
+    trustFree: "Ücretsiz",
+    trustOpenSource: "Açık kaynak",
+    trustCommunity: "Topluluk derlemesi",
     onboardTitleLead: "Kaynaklar, Şirketler ve CV'ler",
     onboardTitleHighlight: "tek bir dizinde.",
     onboardSubtitle: "Resource Base; yazılım, tasarım ve daha fazlası için özenle seçilmiş Kaynakları, her birine nasıl başvurulacağıyla birlikte Şirketleri ve topluluğun paylaştığı CV'leri listeler. Hepsine ücretsiz göz atabilirsin.",
@@ -436,6 +438,11 @@ export const tr = {
 
   contributorNote: {
     title: "Katkıcı Notu",
+  },
+
+  sharePrompt: {
+    title: "Katkın için teşekkürler!",
+    body: "Projeyi beğendin mi? GitHub’da yıldızla ya da biriyle paylaş.",
   },
 
   footer: {

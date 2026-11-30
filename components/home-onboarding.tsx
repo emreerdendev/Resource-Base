@@ -77,11 +77,20 @@ export function HomeOnboarding({
   return (
     <div className="mx-auto max-w-4xl">
       <section className="flex flex-col items-center pt-6 pb-12 text-center">
-        <span
-          className={`mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground ${ENTER}`}
+        <ul
+          className={`mb-4 inline-flex flex-wrap items-center justify-center gap-x-2 rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground ${ENTER}`}
         >
-          {t("home.onboardBadge")}
-        </span>
+          {["home.trustFree", "home.trustOpenSource", "home.trustCommunity"].map((key, i) => (
+            <li key={key} className="inline-flex items-center gap-2">
+              {i > 0 && (
+                <span aria-hidden="true" className="text-border">
+                  •
+                </span>
+              )}
+              {t(key)}
+            </li>
+          ))}
+        </ul>
         <h1 className="max-w-3xl text-balance text-4xl font-bold tracking-tight sm:text-5xl">
           {/* Keep the trailing dash on the lead's line. */}
           {t("home.onboardTitleLead").replace(/ (\S+)$/, "\u00a0$1")}{" "}

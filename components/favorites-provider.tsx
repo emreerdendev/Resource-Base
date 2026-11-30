@@ -10,6 +10,7 @@ import {
 } from "react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
+import { track } from "@/lib/analytics";
 import { toggleFavorite } from "@/lib/data-actions";
 import { loadViewer } from "@/lib/viewer";
 import { useAuth } from "@/components/auth/auth-provider";
@@ -74,6 +75,7 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
         const res = await toggleFavorite(id, want);
         const saved = res.error && res.error !== "rate_limited" ? !want : res.favorited;
         if (saved !== want) show(saved);
+        else if (saved && !res.error) track("favorite_add");
         if (res.error)
           toast.error(
             t(res.error === "unverified" ? "verifyBanner.verifyFirst" : res.error === "rate_limited" ? "card.favoriteRateLimited" : "card.favoriteError"),

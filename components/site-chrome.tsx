@@ -9,6 +9,7 @@ import { ContributorsProvider } from "@/components/contributors-provider";
 import { FavoriteCountsProvider } from "@/components/favorite-counts-provider";
 import { FavoritesProvider } from "@/components/favorites-provider";
 import { I18nProvider } from "@/components/i18n-provider";
+import { LinkEvents } from "@/components/link-events";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ScrollToTop } from "@/components/scroll-to-top";
@@ -47,6 +48,7 @@ export function SiteChrome({
                           <ContributorsProvider>
                             <div className="flex min-h-screen flex-col">
                               <ScrollToTop />
+                              <LinkEvents />
                               <SiteHeader />
                               <CommandPalette />
                               <Suspense>

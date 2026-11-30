@@ -74,7 +74,9 @@ export const en = {
   },
 
   home: {
-    onboardBadge: "Free and community-maintained",
+    trustFree: "Free",
+    trustOpenSource: "Open source",
+    trustCommunity: "Community-curated",
     onboardTitleLead: "Resources, Companies and CVs",
     onboardTitleHighlight: "in one directory.",
     onboardSubtitle: "Resource Base lists hand-picked Resources for development, design and more, Companies with how to apply to each, and CVs shared by the community. Everything is free to browse.",
@@ -438,6 +440,11 @@ export const en = {
 
   contributorNote: {
     title: "Contributor Note",
+  },
+
+  sharePrompt: {
+    title: "Thanks for contributing!",
+    body: "Like the project? Star it on GitHub or share it with someone.",
   },
 
   footer: {

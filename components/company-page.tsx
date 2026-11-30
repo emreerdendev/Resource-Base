@@ -11,6 +11,7 @@ import { CompanyEditPanel, CompanyMeta, CompanyTitle, SuggestButton } from "@/co
 import { Separator } from "@/components/ui/separator";
 import { CompanyStatusMenu } from "@/components/company-status-menu";
 import { Button } from "@/components/ui/button";
+import { track } from "@/lib/analytics";
 import type { CompanyWithRelated } from "@/lib/types";
 import { ContributorNote } from "@/components/contributor-note";
 
@@ -28,6 +29,7 @@ export function CompanyPageView({ company }: { company: CompanyWithRelated }) {
   const url = company.website;
 
   async function share() {
+    track("share", { content_type: "company" });
     const href = window.location.href;
     if (navigator.share) {
       try {

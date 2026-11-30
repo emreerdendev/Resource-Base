@@ -74,7 +74,9 @@ export const de = {
   },
 
   home: {
-    onboardBadge: "Kostenlos und von der Community gepflegt",
+    trustFree: "Kostenlos",
+    trustOpenSource: "Open Source",
+    trustCommunity: "Von der Community kuratiert",
     onboardTitleLead: "Ressourcen, Unternehmen und Lebensläufe",
     onboardTitleHighlight: "in einem Verzeichnis.",
     onboardSubtitle: "Resource Base listet handverlesene Ressourcen für Entwicklung, Design und mehr, Unternehmen mit dem Bewerbungsweg für jedes einzelne und Lebensläufe aus der Community. Alles ist kostenlos einsehbar.",
@@ -438,6 +440,11 @@ export const de = {
 
   contributorNote: {
     title: "Notiz zum Beitrag",
+  },
+
+  sharePrompt: {
+    title: "Danke für deinen Beitrag!",
+    body: "Gefällt dir das Projekt? Gib ihm einen Stern auf GitHub oder teile es.",
   },
 
   footer: {

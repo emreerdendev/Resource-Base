@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { toast } from "sonner";
 import { Briefcase, Building2, Globe, Loader2, Mail } from "lucide-react";
+import { track } from "@/lib/analytics";
 import { useTranslation } from "react-i18next";
 import { LinkedinIcon } from "@/components/brand-icons";
 import { FormField } from "@/components/form-field";
@@ -131,6 +132,7 @@ export function CompanyEditEditor({
       }
       if (!res.ok) throw new Error(await res.text());
       toast.success(t("taxonomy.success"));
+      track("edit_suggest", { content_type: "company" });
       onDone();
     } catch {
       toast.error(t("taxonomy.error"));

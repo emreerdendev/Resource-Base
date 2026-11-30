@@ -2,21 +2,11 @@
 
 import { Button } from "@/components/ui/button";
 import { NavLink as Link } from "@/components/nav-link";
+import { CONSENT_KEY, gtag } from "@/lib/analytics";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-const KEY = "analytics-consent"; // "granted" | "denied"
-
-// Push a gtag command onto the dataLayer. The Consent Mode v2 default
-// (analytics_storage: denied) and gtag.js itself are set up by an inline <head>
-// script in the root layout, so this only sends `update`s after the user's
-// choice. Safe even before gtag.js loads — commands buffer in dataLayer.
-function gtag(...args: unknown[]) {
-  if (typeof window === "undefined") return;
-  const w = window as unknown as { dataLayer?: unknown[] };
-  w.dataLayer = w.dataLayer || [];
-  w.dataLayer.push(args);
-}
+const KEY = CONSENT_KEY;
 
 function readStoredConsent(): "granted" | "denied" | null {
   if (typeof window === "undefined") return null;
