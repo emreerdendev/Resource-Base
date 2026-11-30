@@ -3,6 +3,8 @@ export type GuideSection = {
   heading: string;
   body?: string[];
   steps?: string[];
+  /** Shown below the steps. */
+  after?: string[];
   links?: { href: string; label: string }[];
 };
 export type Guide = {
@@ -51,7 +53,7 @@ export const GUIDES: Guide[] = [
           "Name two or three things you have done that match what they need.",
           "Attach your CV as a PDF and add links to your work.",
         ],
-        body: ["A message the reader can finish in under a minute is easier to answer than a long cover letter."],
+        after: ["A message the reader can finish in under a minute is easier to answer than a long cover letter."],
       },
       {
         heading: "4. Follow up once",
@@ -102,7 +104,7 @@ export const GUIDES: Guide[] = [
           "Add a private note with dates and details.",
           "Open My Applications to search, sort and export the list.",
         ],
-        body: ["Your tracker is visible only to you."],
+        after: ["Your tracker is visible only to you."],
         links: [{ href: "/companies", label: "Browse companies" }],
       },
       {

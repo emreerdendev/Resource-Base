@@ -78,6 +78,7 @@ export default async function GuidePage({ params }: Props) {
                     ))}
                   </ul>
                 )}
+                {s.after?.map((p) => <p key={p}>{p}</p>)}
                 {s.links?.map(({ href, label }) => (
                   <Link
                     key={href}
