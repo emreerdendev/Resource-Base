@@ -91,12 +91,12 @@ export function verifyEmail(url: string): {
     html: shell({
       heading: "Confirm your email",
       intro:
-        "Welcome to Resource Base! Confirm your email address to activate your account and sign in. This link expires in 1 hour.",
+        "Welcome to Resource Base! Confirm your email address to activate your account and sign in. This link expires in 24 hours.",
       cta: { label: "Verify email", url },
       outro:
         "If you didn't create this account, you can safely ignore this email — no account will be activated.",
     }),
-    text: `Verify your ${BRAND} email\n\nConfirm your email address to activate your account. Open this link (expires in 1 hour):\n\n${url}\n\nIf you didn't create this account, you can safely ignore this email.`,
+    text: `Verify your ${BRAND} email\n\nConfirm your email address to activate your account. Open this link (expires in 24 hours):\n\n${url}\n\nIf you didn't create this account, you can safely ignore this email.`,
   };
 }
 
