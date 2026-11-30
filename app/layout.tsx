@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
 import { OG_IMAGE } from "@/lib/og";
 import { siteName, siteDescription, siteUrl } from "@/lib/site";
+import { CONSENT_KEY } from "@/lib/analytics";
 import { StaleBuildGuard } from "@/components/stale-build-guard";
 
 // Inter for body text (crisp, neutral), Plus Jakarta Sans for headings
@@ -54,23 +55,15 @@ export default function RootLayout({
       className={`${inter.variable} ${jakarta.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        {/* Defines loadAnalytics() and runs it only if the visitor already
+            accepted; otherwise ConsentGate calls it on "Accept". Nothing is
+            requested from Google before that (as the privacy policy says). */}
         {gaId && (
-          <>
-            {/* Google Analytics with Consent Mode v2. The default (denied) MUST
-                execute before gtag.js loads so nothing is stored until the user
-                grants consent — inlining both here, in order, in <head>
-                guarantees it. ConsentGate flips consent via gtag('consent',
-                'update', …) once the user chooses. */}
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});gtag('js',new Date());gtag('config','${gaId}');`,
-              }}
-            />
-            <script
-              async
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-            />
-          </>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.loadAnalytics=function(){if(window.gaLoaded)return;window.gaLoaded=true;gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','${gaId}');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${gaId}';document.head.appendChild(s);};try{if(localStorage.getItem('${CONSENT_KEY}')==='granted')loadAnalytics();}catch(e){}`,
+            }}
+          />
         )}
       </head>
       <body className="min-h-full flex flex-col">

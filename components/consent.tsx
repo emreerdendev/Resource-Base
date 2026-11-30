@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { NavLink as Link } from "@/components/nav-link";
-import { CONSENT_KEY, gtag } from "@/lib/analytics";
+import { CONSENT_KEY, loadAnalytics } from "@/lib/analytics";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -15,15 +15,10 @@ function readStoredConsent(): "granted" | "denied" | null {
 }
 
 /**
- * Cookie/analytics consent banner — Google Consent Mode v2.
- *
- * GA loads on every page (root layout) but starts with analytics_storage
- * DENIED: before the user chooses, nothing is stored in cookies and only
- * cookieless, anonymous pings are sent (Google models aggregate traffic from
- * these). Accepting flips consent to granted for full measurement; declining
- * keeps it denied. Google's recommended GDPR/KVKK-aligned setup — more signal
- * than blocking GA entirely, with no personal data collected until consent.
- * Choice persists in localStorage. Banner shows until a choice is made.
+ * Cookie/analytics consent banner. Google Analytics is loaded only after the
+ * visitor accepts: here on "Accept", or by the root layout on later visits.
+ * Declining, or not choosing, loads nothing. The choice persists in
+ * localStorage; the banner shows until one is made.
  *
  * `gaId` only gates the banner: if GA isn't configured there is nothing to
  * consent to, so no banner is shown.
@@ -39,10 +34,6 @@ export function ConsentGate({ gaId }: { gaId?: string }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    // Replay a previously granted choice to Consent Mode once mounted.
-    if (readStoredConsent() === "granted") {
-      gtag("consent", "update", { analytics_storage: "granted" });
-    }
     // Mounted flag: keeps the banner from flashing before hydration. The
     // setState here is the standard mounted-guard pattern, run once on mount.
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -52,9 +43,7 @@ export function ConsentGate({ gaId }: { gaId?: string }) {
   const choose = (value: "granted" | "denied") => {
     localStorage.setItem(KEY, value);
     setConsent(value);
-    gtag("consent", "update", {
-      analytics_storage: value === "granted" ? "granted" : "denied",
-    });
+    if (value === "granted") loadAnalytics();
   };
 
   if (!gaId) return null;
