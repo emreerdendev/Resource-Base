@@ -48,6 +48,30 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+@theme {
+  /* Hover wiggle for an icon: keeps going while the pointer stays on it. */
+  --animate-icon-wiggle: icon-wiggle 600ms ease-in-out infinite;
+
+  @keyframes icon-wiggle {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    20% {
+      transform: rotate(-12deg);
+    }
+    40% {
+      transform: rotate(10deg);
+    }
+    60% {
+      transform: rotate(-6deg);
+    }
+    80% {
+      transform: rotate(3deg);
+    }
+  }
+}
+
 :root {
   --background: oklch(0.995 0.002 280);
   --foreground: oklch(0.18 0.01 280);
