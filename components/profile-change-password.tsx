@@ -35,13 +35,13 @@ export function ProfileChangePassword() {
 
   const refresh = () =>
     loadLinkedAccounts(true)
-      .then((ids) => setHasPassword(ids.includes("credential")))
+      .then((accounts) => setHasPassword(accounts.some((a) => a.providerId === "credential")))
       .catch(() => {});
 
   useEffect(() => {
     let active = true;
     loadLinkedAccounts()
-      .then((ids) => active && setHasPassword(ids.includes("credential")))
+      .then((accounts) => active && setHasPassword(accounts.some((a) => a.providerId === "credential")))
       .catch(() => {});
     return () => {
       active = false;

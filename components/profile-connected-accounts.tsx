@@ -26,15 +26,16 @@ const PROVIDERS: { id: Provider; label: string; Icon: typeof GoogleIcon }[] = [
 export function ProfileConnectedAccounts() {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const [linked, setLinked] = useState<Set<string> | null>(null);
+  const [linked, setLinked] = useState<Map<string, string> | null>(null); // provider → account id
   const [credential, setCredential] = useState(false);
   const [pending, setPending] = useState<string | null>(null);
 
   const load = useCallback(async (fresh = false) => {
-    const ids = await loadLinkedAccounts(fresh).catch(() => null);
-    if (!ids) return;
-    setLinked(new Set(ids));
-    setCredential(ids.includes("credential"));
+    const accounts = await loadLinkedAccounts(fresh).catch(() => null);
+    if (!accounts) return;
+    const byProvider = new Map(accounts.map((a) => [a.providerId, a.id]));
+    setLinked(byProvider);
+    setCredential(byProvider.has("credential"));
   }, []);
 
   useEffect(() => {
@@ -72,7 +73,7 @@ export function ProfileConnectedAccounts() {
       // Plain path only — a query string here throws "Invalid errorCallbackURL".
       // If the provider's email differs from the account email, Better Auth
       // blocks the link and redirects to this path with its own appended
-      // ?error=email_doesn't_match, which AuthProvider catches to show
+      // ?error=email_does_not_match, which AuthProvider catches to show
       // linkEmailMismatch.
       errorCallbackURL: "/profile/edit",
     });
@@ -88,8 +89,10 @@ export function ProfileConnectedAccounts() {
       toast.error(t("auth.cannotUnlinkLast"));
       return;
     }
+    const accountId = linked?.get(provider);
+    if (!accountId) return;
     setPending(provider);
-    const { error } = await authClient.unlinkAccount({ providerId: provider });
+    const { error } = await authClient.unlinkAccount({ accountId });
     setPending(null);
     if (error) {
       toast.error(t("auth.unlinkFailed"));

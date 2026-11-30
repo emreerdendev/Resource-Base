@@ -106,7 +106,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   // Catch OAuth/auth redirects landing on the page with a query flag:
   //  - ?error=account_not_linked → open the dialog with a helpful notice
-  //  - ?error=email_doesn't_match → linking an OAuth provider whose email differs
+  //  - ?error=email_does_not_match → linking an OAuth provider whose email differs
   //    from the account email (Better Auth blocks it for security); explain why
   //  - ?auth=required | ?auth=signin → open the dialog (e.g. bounced from a
   //    protected page, or returning from a password reset)
@@ -137,7 +137,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Strip the flag from the URL immediately so it can't linger and retrigger.
     window.history.replaceState(null, "", window.location.pathname);
 
-    if (error === "email_doesn't_match") {
+    if (error === "email_does_not_match") {
       toast.error(t("auth.linkEmailMismatch"));
       return;
     }
