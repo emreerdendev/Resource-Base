@@ -6,3 +6,10 @@ onlyBuiltDependencies:
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+# Security fixes within the same major for packages their parents pin or lag
+# behind on. All of them are build/dev tooling.
+overrides:
+  "js-yaml@>=3 <3.15.2": ^3.15.2
+  "terser@>=5 <5.51.3": ^5.51.3
+  "ws@>=8 <8.23.0": ^8.23.0
+  "satori>fflate": ^0.7.5
