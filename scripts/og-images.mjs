@@ -1,10 +1,13 @@
-// Share images (1200×630 PNG) for the main sections and every guide, written
-// to public/og. Run `pnpm og:build` after adding a guide or changing a title,
+// Share images (1200×630 PNG) for the main sections, every guide and every
+// category (read from Sanity), written to public/og. The categories that have
+// one are listed in lib/og-categories.json; others use the site's image. Run
+// `pnpm og:build` after adding a guide or category or changing a title,
 // commit the files, and bump OG_VERSION in lib/og.ts when an existing image
 // changes. Text is laid out by satori and rasterised by resvg: no browser, and
 // nothing runs on the Worker.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { createClient } from "@sanity/client";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import { GUIDES } from "../lib/content/guides.ts";
@@ -14,6 +17,15 @@ const root = new URL("..", import.meta.url);
 const WIDTH = 1200;
 const HEIGHT = 630;
 const COLORS = { bg: "#0d0d12", grid: "#15141b", fg: "#f3f2f7", muted: "#a3a1ad", brand: "#a78bfa" };
+
+const categories = await createClient({
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? "77o1dw6w",
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET ?? "production",
+  apiVersion: "2024-10-01",
+  token: process.env.SANITY_API_READ_TOKEN,
+  perspective: "published",
+  useCdn: false,
+}).fetch('*[_type == "category" && defined(slug.current)] | order(slug.current asc) { title, "slug": slug.current }');
 
 /** key (file name), heading, path. */
 const PAGES = [
@@ -26,6 +38,7 @@ const PAGES = [
   ["guides", "Guides", "/guides"],
   ["changelog", "Changelog", "/changelog"],
   ...GUIDES.map((g) => [`guide-${g.slug}`, g.title, `/guides/${g.slug}`]),
+  ...categories.map((c) => [`category-${c.slug}`, c.title, `/category/${c.slug}`]),
 ];
 
 const h = (type, style, ...children) => ({
@@ -113,4 +126,8 @@ for (const [key, heading, path] of PAGES) {
   const png = new Resvg(svg, { fitTo: { mode: "width", value: WIDTH } }).render().asPng();
   await writeFile(new URL(`${key}.png`, out), png);
 }
+await writeFile(
+  new URL("lib/og-categories.json", root),
+  `${JSON.stringify(categories.map((c) => c.slug), null, 2)}\n`,
+);
 console.log(`${PAGES.length} share images written to public/og`);

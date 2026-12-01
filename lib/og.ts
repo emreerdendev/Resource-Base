@@ -1,3 +1,4 @@
+import ogCategories from "@/lib/og-categories.json";
 import { siteName } from "@/lib/site";
 
 /**
@@ -23,6 +24,10 @@ const OG_VERSION = 1;
 export function ogImage(key: string, alt: string) {
   return { url: `/og/${key}.png?v=${OG_VERSION}`, width: 1200, height: 630, alt: `${alt} — ${siteName}` };
 }
+
+/** A category's share image; new categories use the site's until `pnpm og:build` runs. */
+export const categoryOgImage = (slug: string, title: string) =>
+  ogCategories.includes(slug) ? ogImage(`category-${slug}`, title) : OG_IMAGE;
 
 /** Page-level share metadata: own title, description, URL and, optionally, image. */
 export function shareMeta(title: string, description: string, path: string, image = OG_IMAGE) {

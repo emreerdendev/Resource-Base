@@ -1,7 +1,6 @@
 import { CategoryIcon } from "@/components/category-icon";
 import { ResourceGrid } from "@/components/resource-grid";
 import { T } from "@/components/t";
-import { siteUrl } from "@/lib/site";
 import type { Category, CategoryWithResources } from "@/lib/types";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import {
@@ -14,8 +13,8 @@ import type { Metadata } from "next";
 import { NavLink as Link } from "@/components/nav-link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
-import { breadcrumb } from "@/lib/schema";
-import { shareMeta } from "@/lib/og";
+import { breadcrumb, collection } from "@/lib/schema";
+import { categoryOgImage, shareMeta } from "@/lib/og";
 
 /**
  * Nothing is prerendered at build: each page renders on its first visit and
@@ -55,7 +54,7 @@ export async function generateMetadata({
   return {
     title: category.title,
     description,
-    ...shareMeta(category.title, description, `/category/${slug}`),
+    ...shareMeta(category.title, description, `/category/${slug}`, categoryOgImage(slug, category.title)),
   };
 }
 
@@ -77,23 +76,12 @@ export default async function CategoryPage({
     : undefined;
   const children = allCategories.filter((c) => c.parentSlug === slug);
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: category.title,
-    url: `${siteUrl}/category/${slug}`,
-    description: category.description ?? undefined,
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: category.resources.length,
-      itemListElement: category.resources.slice(0, 50).map((r, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        name: r.name,
-        url: `${siteUrl}/resource/${r.slug}`,
-      })),
-    },
-  };
+  const structuredData = collection(
+    category.title,
+    category.description ?? undefined,
+    `/category/${slug}`,
+    category.resources,
+  );
 
   const trail = breadcrumb([
     { name: "Resources", path: "/resources" },
@@ -157,7 +145,7 @@ export default async function CategoryPage({
         </div>
       )}
 
-      <ResourceGrid resources={category.resources} />
+      <ResourceGrid resources={category.resources} linkIndex />
     </div>
   );
 }
