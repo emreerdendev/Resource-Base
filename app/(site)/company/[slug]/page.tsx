@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CompanyPageView } from "@/components/company-page";
 import { rankRelatedCompanies } from "@/lib/company-utils";
-import { siteName, siteUrl } from "@/lib/site";
+import { siteUrl } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumb } from "@/lib/schema";
 import { OG_IMAGE } from "@/lib/og";
+import { companyDescription, companyTitle, fitTitle } from "@/lib/listing-meta";
 import { loadCompany } from "./data";
 
 /**
@@ -31,13 +32,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const company = await load(slug);
   if (!company) return {};
-  const title = `${company.name} — Careers & How to Apply`;
-  const description =
-    company.description ??
-    `How to apply to ${company.name}: application emails, career pages and LinkedIn — on ${siteName}.`;
+  const title = companyTitle(company);
+  const description = companyDescription(company);
   const url = `${siteUrl}/company/${slug}`;
   return {
-    title,
+    title: fitTitle(title),
     description,
     alternates: { canonical: url },
     openGraph: { type: "website", title, description, url, images: [OG_IMAGE] },

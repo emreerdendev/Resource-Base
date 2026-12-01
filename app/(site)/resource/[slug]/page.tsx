@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ResourceDetail } from "@/components/resource-detail";
-import { siteUrl, siteName } from "@/lib/site";
+import { siteUrl } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumb } from "@/lib/schema";
 import { OG_IMAGE } from "@/lib/og";
+import { fitTitle, resourceDescription, resourceTitle } from "@/lib/listing-meta";
 import { loadResource } from "./data";
 
 /**
@@ -27,22 +28,21 @@ export async function generateMetadata({
   const { slug } = await params;
   const resource = await load(slug);
   if (!resource) return {};
-  const description =
-    resource.description ??
-    `${resource.name} — a curated resource on ${siteName}.`;
+  const title = resourceTitle(resource);
+  const description = resourceDescription(resource);
   const url = `${siteUrl}/resource/${slug}`;
   return {
-    title: resource.name,
+    title: fitTitle(title),
     description,
     alternates: { canonical: url },
     openGraph: {
       type: "article",
-      title: resource.name,
+      title,
       description,
       url,
       images: [OG_IMAGE],
     },
-    twitter: { card: "summary_large_image", title: resource.name, description, images: [OG_IMAGE.url] },
+    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
   };
 }
 
