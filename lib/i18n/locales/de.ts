@@ -91,6 +91,7 @@ export const de = {
   },
 
   browse: {
+    all: "Alle Ressourcen, A–Z",
     heading: "Ressourcen durchsuchen",
     summary: "{{resources}} Ressourcen in {{categories}} Kategorien.",
     searchPlaceholder: "Nach Name, Tag, Beschreibung suchen…",
@@ -496,6 +497,7 @@ export const de = {
   },
 
   companies: {
+    all: "Alle Unternehmen, A–Z",
     otherLocations: "Andere Standorte",
     removeFilter: "Filter entfernen: {{filter}}",
     badge_one: "{{count}} Unternehmen",

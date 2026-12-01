@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ArrowUpRight, Star, TrendingUp } from "lucide-react";
+import { openInstead } from "@/lib/details-link";
 import { cn, favicon } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
@@ -17,7 +18,8 @@ import { trackClick } from "@/lib/track-click";
  * Compact card: site icon + name + favorite toggle (with public favorite
  * count) + click count. Everything else — description, pricing, tags,
  * categories, contributor — lives in the detail modal, which opens when the
- * card body is clicked. The name itself stays a direct link to the resource.
+ * card body is clicked (a real link to the detail page, so crawlers and new
+ * tabs get there). The name itself stays a direct link to the resource.
  */
 export function ResourceCard({ resource }: { resource: Resource }) {
   const { t } = useTranslation();
@@ -53,12 +55,16 @@ export function ResourceCard({ resource }: { resource: Resource }) {
       >
         {/* Card body opens the detail modal. Sits behind the interactive
             elements (name link, star) which carry their own z-10. */}
-        <button
-          type="button"
-          onClick={() => setModalOpen(true)}
-          aria-label={t("modal.viewDetails")}
+        <a
+          href={`/resource/${resource.slug}`}
+          onClick={openInstead(() => setModalOpen(true))}
+          aria-haspopup="dialog"
           className="absolute inset-0 z-0 cursor-pointer rounded-xl"
-        />
+        >
+          <span className="sr-only">
+            {resource.name}: {t("modal.viewDetails")}
+          </span>
+        </a>
 
         {/* Top row: icon (borderless) + name */}
         <div className="flex items-center gap-3">

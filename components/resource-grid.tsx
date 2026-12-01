@@ -3,23 +3,33 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ResourceCard } from "@/components/resource-card";
+import { LinkIndex } from "@/components/link-index";
 import { Pagination } from "@/components/pagination";
 import type { Resource } from "@/lib/types";
+
+const PAGE_SIZE = 90;
 
 /**
  * Paginated grid of resource cards — shared by category, tag and favorites
  * pages. Same limits as the home browse list: 90 per page on desktop (30×3),
  * 30 on mobile, with the page anchored to the top of the grid on change.
  */
-export function ResourceGrid({ resources }: { resources: Resource[] }) {
+export function ResourceGrid({
+  resources,
+  linkIndex = false,
+}: {
+  resources: Resource[];
+  /** Adds an A–Z list of links when there is more than one page. */
+  linkIndex?: boolean;
+}) {
   const { t } = useTranslation();
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(90);
+  const [pageSize, setPageSize] = useState(PAGE_SIZE);
   const topRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 640px)");
-    const apply = () => setPageSize(mq.matches ? 90 : 30);
+    const apply = () => setPageSize(mq.matches ? PAGE_SIZE : 30);
     apply();
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
@@ -71,6 +81,10 @@ export function ResourceGrid({ resources }: { resources: Resource[] }) {
             total: totalPages,
           })}
         />
+      )}
+
+      {linkIndex && resources.length > PAGE_SIZE && (
+        <LinkIndex label={t("browse.all")} basePath="/resource" items={resources} />
       )}
     </>
   );

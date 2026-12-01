@@ -91,6 +91,7 @@ export const tr = {
   },
 
   browse: {
+    all: "Tüm kaynaklar (A–Z)",
     heading: "Kaynaklara Göz At",
     summary: "{{categories}} kategoride {{resources}} kaynak.",
     searchPlaceholder: "İsim, etiket, açıklamaya göre ara…",
@@ -494,6 +495,7 @@ export const tr = {
   },
 
   companies: {
+    all: "Tüm şirketler (A–Z)",
     otherLocations: "Diğer Konumlar",
     removeFilter: "Filtreyi kaldır: {{filter}}",
     badge_one: "{{count}} şirket",

@@ -7,6 +7,7 @@ import { UrlParams } from "@/components/url-params";
 import { useAuth } from "@/components/auth/auth-provider";
 import { CompanyCard } from "@/components/company-card";
 import { useCompanyTracker } from "@/components/company-tracker-provider";
+import { LinkIndex } from "@/components/link-index";
 import { Facet } from "@/components/facet";
 import { Pagination } from "@/components/pagination";
 import { SubmitCta } from "@/components/submit-cta";
@@ -387,6 +388,8 @@ export function CompaniesClient({
               pageLabel={t("browse.page", { page: currentPage, total: totalPages })}
             />
           )}
+
+          <LinkIndex label={t("companies.all")} basePath="/company" items={initial} />
 
           <SubmitCta variant="band" kind="company" />
         </>

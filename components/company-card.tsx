@@ -8,13 +8,15 @@ import { CompanyLogo } from "@/components/company-logo";
 import { CompanyModal } from "@/components/company-modal";
 import { CompanyStatusMenu } from "@/components/company-status-menu";
 import { hostLabel } from "@/lib/company-utils";
+import { openInstead } from "@/lib/details-link";
 import type { Company } from "@/lib/types";
 
 /**
  * Compact company card: logo + name + where they work, the application
  * channels it lists (email / career platform / LinkedIn) as icons, and the
  * bookmark/status control. The card body opens the detail
- * modal with the actual emails and links.
+ * modal with the actual emails and links; it is a real link to the company's
+ * page, so crawlers and new tabs get there.
  */
 export function CompanyCard({ company }: { company: Company }) {
   const { t } = useTranslation();
@@ -46,12 +48,14 @@ export function CompanyCard({ company }: { company: Company }) {
   return (
     <>
       <div className="card-hover group relative flex flex-col gap-3 rounded-xl border border-border bg-card p-4">
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label={t("company.viewDetails", { name: company.name })}
+        <a
+          href={`/company/${company.slug}`}
+          onClick={openInstead(() => setOpen(true))}
+          aria-haspopup="dialog"
           className="absolute inset-0 z-0 cursor-pointer rounded-xl"
-        />
+        >
+          <span className="sr-only">{t("company.viewDetails", { name: company.name })}</span>
+        </a>
 
         <div className="pointer-events-none flex items-center gap-3">
           <CompanyLogo company={company} />
