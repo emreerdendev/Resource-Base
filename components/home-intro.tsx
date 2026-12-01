@@ -1,9 +1,10 @@
 "use client";
 
 import { Boxes } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-export function HomeIntro({ count }: { count: number }) {
+export function HomeIntro({ count, guides }: { count: number; guides?: ReactNode }) {
   const { t } = useTranslation();
   return (
     <div className="mb-8 text-center">
@@ -17,6 +18,7 @@ export function HomeIntro({ count }: { count: number }) {
       <p className="mx-auto mt-4 max-w-4xl text-balance text-muted-foreground">
         {t("home.subtitle")}
       </p>
+      {guides}
     </div>
   );
 }

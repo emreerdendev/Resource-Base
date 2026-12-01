@@ -58,9 +58,9 @@ export default async function GuidePage({ params }: Props) {
         <h1 className="text-3xl font-bold tracking-tight">{guide.title}</h1>
         <p className="mt-2 text-xs text-muted-foreground">
           By{" "}
-          <a href="https://emreerden.dev" target="_blank" rel="author noopener noreferrer" className="hover:text-foreground">
+          <Link href="/about" rel="author" className="hover:text-foreground">
             Emre Erden
-          </a>{" "}
+          </Link>{" "}
           · Updated <time dateTime={guide.updated}>{formatDate(guide.updated)}</time>
         </p>
         <p className="mt-6 leading-relaxed text-muted-foreground">{guide.intro}</p>

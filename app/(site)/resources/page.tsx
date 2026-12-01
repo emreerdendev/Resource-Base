@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
+import { GuideLinks } from "@/components/guide-links";
 import { ogImage, shareMeta } from "@/lib/og";
+import { webPage } from "@/lib/schema";
 import { BrowseClient } from "@/components/browse-client";
 import { HomeIntro } from "@/components/home-intro";
 import { slimResources } from "@/lib/expand-resources";
@@ -28,12 +31,20 @@ export default async function ResourcesPage() {
   ]);
 
   return (
-    <BrowseClient
-      resources={slimResources(resources)}
-      categories={categories}
-      tags={tags}
-      basePath="/resources"
-      intro={<HomeIntro count={resources.length} />}
-    />
+    <>
+      <JsonLd data={[webPage("CollectionPage", "Resources", DESCRIPTION, "/resources")]} />
+      <BrowseClient
+        resources={slimResources(resources)}
+        categories={categories}
+        tags={tags}
+        basePath="/resources"
+        intro={
+          <HomeIntro
+            count={resources.length}
+            guides={<GuideLinks slugs={["find-free-developer-resources"]} />}
+          />
+        }
+      />
+    </>
   );
 }

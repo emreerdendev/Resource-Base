@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
+import { GuideLinks } from "@/components/guide-links";
 import { ogImage, shareMeta } from "@/lib/og";
+import { webPage } from "@/lib/schema";
 import { CompaniesClient } from "@/components/companies-client";
 import { CompaniesIntro } from "@/components/companies-intro";
 import type { Company } from "@/lib/types";
@@ -26,6 +29,17 @@ export default async function CompaniesPage() {
   });
 
   return (
-    <CompaniesClient companies={companies} intro={<CompaniesIntro count={companies.length} />} />
+    <>
+      <JsonLd data={[webPage("CollectionPage", "Companies", DESCRIPTION, "/companies")]} />
+      <CompaniesClient
+        companies={companies}
+        intro={
+          <CompaniesIntro
+            count={companies.length}
+            guides={<GuideLinks slugs={["apply-to-companies-directly", "track-job-applications"]} />}
+          />
+        }
+      />
+    </>
   );
 }

@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
+import { GuideLinks } from "@/components/guide-links";
 import { ogImage, shareMeta } from "@/lib/og";
+import { webPage } from "@/lib/schema";
 import { CvsClient } from "@/components/cvs-client";
 
 const DESCRIPTION =
@@ -14,5 +17,10 @@ export const metadata: Metadata = {
 // Static shell (intro in the HTML); the listing loads from the edge-cached
 // /api/cvs and URL filters apply after hydration.
 export default function CvsPage() {
-  return <CvsClient mode="all" />;
+  return (
+    <>
+      <JsonLd data={[webPage("CollectionPage", "CVs", DESCRIPTION, "/cvs")]} />
+      <CvsClient mode="all" guides={<GuideLinks slugs={["learn-from-cv-examples"]} />} />
+    </>
+  );
 }

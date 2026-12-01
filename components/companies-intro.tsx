@@ -1,12 +1,13 @@
 "use client";
 
 import { Building2 } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 /** CSS-only entrance (tw-animate-css) so the hero is visible before hydration. */
 const ENTER = "animate-in fade-in slide-in-from-bottom-2 fill-mode-both duration-500";
 
-export function CompaniesIntro({ count }: { count: number }) {
+export function CompaniesIntro({ count, guides }: { count: number; guides?: ReactNode }) {
   const { t } = useTranslation();
   return (
     <div className="mb-8 flex flex-col items-center text-center">
@@ -22,6 +23,7 @@ export function CompaniesIntro({ count }: { count: number }) {
       <p className="mx-auto mt-4 max-w-4xl text-balance text-muted-foreground">
         {t("companies.subtitle")}
       </p>
+      {guides}
     </div>
   );
 }

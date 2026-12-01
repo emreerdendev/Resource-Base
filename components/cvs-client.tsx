@@ -42,7 +42,7 @@ const matches = (cv: CvListing, key: FacetKey, v: string) =>
  * band — and the signed-in user's liked CVs (`mode="liked"`). The listing
  * comes from the edge-cached /api/cvs, so the page itself stays static.
  */
-export function CvsClient({ mode }: { mode: "all" | "liked" }) {
+export function CvsClient({ mode, guides }: { mode: "all" | "liked"; guides?: React.ReactNode }) {
   const { t } = useTranslation();
   const { user, loading: authLoading, openAuth } = useAuth();
   const likes = useCvLikes();
@@ -188,7 +188,7 @@ export function CvsClient({ mode }: { mode: "all" | "liked" }) {
     mode === "liked" ? (
       <PageHeader icon={Heart} title={t("cvs.liked.title")} description={t("cvs.liked.subtitle")} />
     ) : (
-      <CvsIntro count={all ? all.length : null} />
+      <CvsIntro count={all ? all.length : null} guides={guides} />
     );
 
   if (mode === "liked" && !authLoading && !user) {
