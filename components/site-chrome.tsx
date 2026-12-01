@@ -1,7 +1,7 @@
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { AuthRequiredPrompt } from "@/components/auth/auth-required-prompt";
 import { ClickCountsProvider } from "@/components/click-counts-provider";
-import { CommandPalette } from "@/components/command-palette";
+import { CommandPaletteLoader } from "@/components/command-palette-loader";
 import { CompanyTrackerProvider } from "@/components/company-tracker-provider";
 import { CvLikesProvider } from "@/components/cv-likes-provider";
 import { ConsentGate } from "@/components/consent";
@@ -50,7 +50,7 @@ export function SiteChrome({
                               <ScrollToTop />
                               <LinkEvents />
                               <SiteHeader />
-                              <CommandPalette />
+                              <CommandPaletteLoader />
                               <Suspense>
                                 <AuthRequiredPrompt />
                               </Suspense>

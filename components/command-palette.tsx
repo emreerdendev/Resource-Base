@@ -20,21 +20,24 @@ import type { CvListing, SearchIndex } from "@/lib/types";
 import { trackClick } from "@/lib/track-click";
 import { loadSearchIndex } from "@/lib/search-index";
 
-/** Fired by the header search button to open the palette from anywhere. */
-export const OPEN_COMMAND_EVENT = "open-command-palette";
-
 const EMPTY: SearchIndex = { resources: [], companies: [] };
 
 const loadIndex = loadSearchIndex;
 
 /**
  * ⌘K search over every resource, company and CV. The dataset is fetched the first
- * time the palette opens rather than shipped with each page.
+ * time the palette opens rather than shipped with each page, and so is this
+ * component (see command-palette-loader.tsx).
  */
-export function CommandPalette() {
+export function CommandPalette({
+  open,
+  onOpenChange: setOpen,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const { t } = useTranslation();
   const router = useRouter();
-  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState<SearchIndex | null>(null);
   const [cvs, setCvs] = useState<CvListing[]>([]);
@@ -67,22 +70,6 @@ export function CommandPalette() {
       ]),
     [cvs, t],
   );
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault();
-        setOpen((o) => !o);
-      }
-    };
-    const onOpen = () => setOpen(true);
-    document.addEventListener("keydown", onKey);
-    window.addEventListener(OPEN_COMMAND_EVENT, onOpen);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      window.removeEventListener(OPEN_COMMAND_EVENT, onOpen);
-    };
-  }, []);
 
   const results = useMemo(() => {
     if (!query.trim())

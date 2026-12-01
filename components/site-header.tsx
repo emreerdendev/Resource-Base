@@ -1,7 +1,7 @@
 "use client";
 
 import { UserMenu } from "@/components/auth/user-menu";
-import { OPEN_COMMAND_EVENT } from "@/components/command-palette";
+import { OPEN_COMMAND_EVENT } from "@/lib/open-command";
 import { LanguageToggle } from "@/components/language-toggle";
 import { NavLink } from "@/components/nav-link";
 import { ThemeToggle } from "@/components/theme-toggle";

@@ -25,6 +25,8 @@ const jakarta = Plus_Jakarta_Sans({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  // Only a keyboard hint uses it: loaded when needed, not up front.
+  preload: false,
 });
 
 export const metadata: Metadata = {
