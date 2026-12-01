@@ -106,3 +106,27 @@ export const webPage = (type: "WebPage" | "AboutPage" | "CollectionPage", name: 
   author: ref(PERSON_ID),
   image: absolute(OG_IMAGE.url),
 });
+
+/** A category or tag page and the resources on it. */
+export const collection = (
+  name: string,
+  description: string | undefined,
+  path: string,
+  resources: { name: string; slug: string }[],
+) => ({
+  "@context": CONTEXT,
+  "@type": "CollectionPage",
+  name,
+  url: absolute(path),
+  description,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: resources.length,
+    itemListElement: resources.slice(0, 50).map((r, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: r.name,
+      url: absolute(`/resource/${r.slug}`),
+    })),
+  },
+});

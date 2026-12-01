@@ -1,5 +1,8 @@
 import { ResourceGrid } from "@/components/resource-grid";
 import { T } from "@/components/t";
+import { JsonLd } from "@/components/json-ld";
+import { MIN_INDEXED_TAG, tagIntro } from "@/lib/content/tags";
+import { breadcrumb, collection } from "@/lib/schema";
 import { shareMeta } from "@/lib/og";
 import type { TagWithResources } from "@/lib/types";
 import { sanityFetch } from "@/sanity/lib/fetch";
@@ -38,8 +41,14 @@ export async function generateMetadata({
   const tag = await load(slug);
   if (!tag) return {};
   const title = `${tag.title} Resources`;
-  const description = `Resources tagged ${tag.title}.`;
-  return { title, description, ...shareMeta(title, description, `/tag/${slug}`) };
+  const description = tagIntro(slug, tag.title);
+  return {
+    title,
+    description,
+    ...shareMeta(title, description, `/tag/${slug}`),
+    // Too few resources to be worth a search result; its links still count.
+    ...(tag.resources.length < MIN_INDEXED_TAG && { robots: { index: false, follow: true } }),
+  };
 }
 
 export default async function TagPage({
@@ -47,11 +56,22 @@ export default async function TagPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const tag = await load((await params).slug);
+  const { slug } = await params;
+  const tag = await load(slug);
   if (!tag) notFound();
+  const intro = tagIntro(slug, tag.title);
 
   return (
     <div className="mx-auto max-w-4xl">
+      <JsonLd
+        data={[
+          collection(`${tag.title} Resources`, intro, `/tag/${slug}`, tag.resources),
+          breadcrumb([
+            { name: "Resources", path: "/resources" },
+            { name: tag.title, path: `/tag/${slug}` },
+          ]),
+        ]}
+      />
       <nav className="mb-6 flex items-center gap-1 text-sm text-muted-foreground">
         <Link href="/resources" className="hover:text-foreground">
           <T k="tag.home" />
@@ -71,6 +91,10 @@ export default async function TagPage({
           </p>
         </div>
       </div>
+
+      <p lang="en" className="mb-8 text-sm leading-relaxed text-muted-foreground">
+        {intro}
+      </p>
 
       <ResourceGrid resources={tag.resources} />
     </div>

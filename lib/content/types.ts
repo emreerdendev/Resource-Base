@@ -1,3 +1,7 @@
+/** ISO date of the last text change; update it with the text (sitemap). */
+export const ABOUT_UPDATED = "2026-11-30";
+export const FAQ_UPDATED = "2026-11-30";
+
 /** Long page content, kept out of the i18n locale files (those ship on every page). */
 export type FaqItem = { q: string; a: string };
 export type FaqSection = { id: string; title: string; items: FaqItem[] };

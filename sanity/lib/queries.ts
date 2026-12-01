@@ -90,6 +90,14 @@ export const tagBySlugQuery = groq`
 `
 
 export const categorySlugsQuery = groq`*[_type == "category" && defined(slug.current)].slug.current`
+/** For the sitemap: detail pages with the date they were added. */
+export const sitemapResourcesQuery = groq`*[${PUBLISHED} && defined(slug.current)] { "slug": slug.current, addedAt }`
+export const sitemapTagsQuery = groq`
+  *[_type == "tag" && defined(slug.current)] {
+    "slug": slug.current,
+    "count": count(*[${PUBLISHED} && references(^._id)])
+  }
+`
 export const tagSlugsQuery = groq`*[_type == "tag" && defined(slug.current)].slug.current`
 export const resourceSlugsQuery = groq`*[${PUBLISHED} && defined(slug.current)].slug.current`
 export const resourceIdsQuery = groq`*[${PUBLISHED}]._id`
@@ -151,6 +159,7 @@ export const allCompaniesQuery = groq`
   }
 `
 
+export const sitemapCompaniesQuery = groq`*[${PUBLISHED_COMPANY}] { "slug": slug.current, addedAt }`
 export const companySlugsQuery = groq`*[${PUBLISHED_COMPANY}].slug.current`
 export const companyIdsQuery = groq`*[${PUBLISHED_COMPANY}]._id`
 
