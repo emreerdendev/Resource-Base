@@ -66,6 +66,15 @@ async function recipientAllowed(email: string): Promise<boolean> {
   return !(await isRateLimited(`mail-d:${h}`, RECIPIENT_MAX_PER_DAY, 86400));
 }
 
+/**
+ * "emre@gmail.com" → "e***@gmail.com": enough to match a log line to a
+ * "mail didn't arrive" report, without keeping the address in the logs.
+ */
+function masked(email: string) {
+  const at = email.lastIndexOf("@");
+  return at > 0 ? `${email[0]}***${email.slice(at)}` : "***";
+}
+
 export async function sendEmail(opts: {
   to: string;
   subject: string;
@@ -85,7 +94,7 @@ export async function sendEmail(opts: {
   if (!emailBinding) {
     // No EMAIL binding (free plan / local dev): don't block the auth flow.
     console.warn(
-      `[email] EMAIL binding unavailable; skipped send to ${opts.to} (${opts.subject})`,
+      `[email] EMAIL binding unavailable; skipped send to ${masked(opts.to)} (${opts.subject})`,
     );
     return { ok: false, reason: "no_binding" };
   }
@@ -94,7 +103,7 @@ export async function sendEmail(opts: {
   // so a single targeted address can't burn the shared daily quota.
   if (opts.dedupeKey && !(await recipientAllowed(opts.dedupeKey))) {
     console.warn(
-      `[email] per-recipient limit hit; skipped send to ${opts.to} (${opts.subject})`,
+      `[email] per-recipient limit hit; skipped send to ${masked(opts.to)} (${opts.subject})`,
     );
     return { ok: false, reason: "rate_limited" };
   }
@@ -102,7 +111,7 @@ export async function sendEmail(opts: {
   // Circuit breaker: hard daily cap across all senders.
   if (await dailyCapReached("email", MAX_EMAILS_PER_DAY)) {
     console.error(
-      `[email] daily cap (${MAX_EMAILS_PER_DAY}) reached; skipped send to ${opts.to}`,
+      `[email] daily cap (${MAX_EMAILS_PER_DAY}) reached; skipped send to ${masked(opts.to)}`,
     );
     return { ok: false, reason: "daily_cap" };
   }
