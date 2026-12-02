@@ -9,7 +9,8 @@ import type { Company, Resource } from "@/lib/types";
  */
 
 const TITLE_MAX = 60;
-const DESCRIPTION_MAX = 160;
+/** Longer descriptions are cut off in search results. */
+const DESCRIPTION_MAX = 155;
 const SUFFIX = ` · ${siteName}`;
 
 const list = (items: string[]) =>
@@ -78,7 +79,7 @@ export function resourceDescription(r: Resource) {
   ].filter(Boolean);
   const text = [
     `${visible(r.name)}${extra ? ` (${extra})` : ""}: ${facts.join(", ")}.`,
-    r.tags?.length ? `Topics: ${list(r.tags.map((t) => t.title))}.` : "",
+    r.tags?.length ? `Topics: ${list(r.tags.slice(0, 3).map((t) => t.title))}.` : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -101,9 +102,10 @@ export function companyDescription(c: Company) {
     c.sectors.length > 0 && `Sector: ${c.sectors.slice(0, 2).map(label).join(", ")}.`,
     c.workModels.length > 0 && `Work model: ${c.workModels.map(label).join(", ")}.`,
   ].filter(Boolean);
-  return [
+  const text = [
     ways.length ? `How to apply to ${visible(c.name)}: ${list(ways)}.` : `${visible(c.name)} in the company directory.`,
     ...about,
-    `Save it and track your application on ${siteName}.`,
   ].join(" ");
+  const closing = ` Save it and track your application on ${siteName}.`;
+  return text.length + closing.length <= DESCRIPTION_MAX ? text + closing : text;
 }
