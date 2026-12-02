@@ -10,6 +10,8 @@ const PERSON_ID = `${siteUrl}/#emre-erden`;
 const ORGANIZATION_ID = `${siteUrl}/#organization`;
 const WEBSITE_ID = `${siteUrl}/#website`;
 
+/** "2026-11-30" → "2026-11-30T12:00:00+00:00": noon UTC is the same day almost everywhere. */
+const atNoon = (date: string) => `${date}T12:00:00+00:00`;
 const ref = (id: string) => ({ "@id": id });
 const absolute = (path: string) => `${siteUrl}${path}`;
 
@@ -87,8 +89,8 @@ export const article = (guide: Guide, image: string) => ({
   headline: guide.title,
   description: guide.description,
   image: absolute(image),
-  datePublished: guide.published,
-  dateModified: guide.updated,
+  datePublished: atNoon(guide.published),
+  dateModified: atNoon(guide.updated),
   inLanguage: "en",
   mainEntityOfPage: absolute(`/guides/${guide.slug}`),
   author: ref(PERSON_ID),
