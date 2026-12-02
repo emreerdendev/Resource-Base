@@ -25,19 +25,14 @@ function readStoredConsent(): "granted" | "denied" | null {
  */
 export function ConsentGate({ gaId }: { gaId?: string }) {
   const { t } = useTranslation();
-  // Read the persisted choice synchronously on first render (client only).
-  // null = not yet read / undecided.
-  const [consent, setConsent] = useState<"granted" | "denied" | null>(
-    readStoredConsent,
-  );
-  // Gates the banner so it never flashes during SSR / before hydration.
-  const [ready, setReady] = useState(false);
+  // null until the stored choice is read after hydration, so the server
+  // and first client render match.
+  const [consent, setConsent] = useState<"granted" | "denied" | null>(null);
 
   useEffect(() => {
-    // Mounted flag: keeps the banner from flashing before hydration. The
-    // setState here is the standard mounted-guard pattern, run once on mount.
+    // Reads storage once on mount; the standard pattern for client-only state.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setReady(true);
+    setConsent(readStoredConsent());
   }, []);
 
   const choose = (value: "granted" | "denied") => {
@@ -48,11 +43,14 @@ export function ConsentGate({ gaId }: { gaId?: string }) {
 
   if (!gaId) return null;
 
-  // Banner: only once the stored choice is read AND none was made.
-  if (!ready || consent !== null) return null;
+  if (consent !== null) return null;
 
+  // In the server HTML, so it paints with the page instead of appearing late
+  // (it was the largest element on short pages). For visitors who already
+  // chose, the root layout's inline script marks <html data-consent> before
+  // the first paint and this rule keeps it hidden until it unmounts.
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 px-3 pb-3">
+    <div className="fixed inset-x-0 bottom-0 z-30 px-3 pb-3 [html[data-consent]_&]:hidden">
       <div className="mx-auto flex max-w-4xl flex-col gap-3 rounded-xl border border-border bg-background/95 p-4 shadow-lg ring-1 ring-black/5 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">
           {t("consent.message")}{" "}

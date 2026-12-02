@@ -63,7 +63,7 @@ export default function RootLayout({
         {gaId && (
           <script
             dangerouslySetInnerHTML={{
-              __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.loadAnalytics=function(){if(window.gaLoaded)return;window.gaLoaded=true;gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','${gaId}');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${gaId}';document.head.appendChild(s);};try{if(localStorage.getItem('${CONSENT_KEY}')==='granted')loadAnalytics();}catch(e){}`,
+              __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.loadAnalytics=function(){if(window.gaLoaded)return;window.gaLoaded=true;gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','${gaId}');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${gaId}';document.head.appendChild(s);};try{var c=localStorage.getItem('${CONSENT_KEY}');if(c)document.documentElement.dataset.consent=c;if(c==='granted')loadAnalytics();}catch(e){}`,
             }}
           />
         )}
