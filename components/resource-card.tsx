@@ -82,7 +82,7 @@ export function ResourceCard({ resource }: { resource: Resource }) {
               rel="noopener noreferrer"
               onClick={registerClick}
               onAuxClick={registerClick}
-              className="relative z-10 inline-flex max-w-full items-center gap-1 font-medium leading-tight hover:underline"
+              className="relative z-10 -my-1 inline-flex min-h-6 max-w-full items-center gap-1 py-1 font-medium leading-tight hover:underline"
             >
               <span className="truncate">{resource.name}</span>
               <ArrowUpRight className="size-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-60" />
@@ -126,7 +126,7 @@ export function ResourceCard({ resource }: { resource: Resource }) {
                     ? t("card.removeFavorite")
                     : t("card.addFavorite")
               }
-              className="relative z-10 inline-flex shrink-0 cursor-pointer items-center gap-0.5 rounded-md transition-colors hover:text-foreground"
+              className="relative z-10 -m-1.5 inline-flex min-h-6 min-w-6 shrink-0 cursor-pointer items-center justify-center gap-0.5 rounded-md p-1.5 transition-colors hover:text-foreground"
             >
               <Star
                 className={cn("size-3", fav && "fill-primary text-primary")}
