@@ -1,9 +1,9 @@
 // Share images (1200×630 PNG) for the main sections, every guide and every
 // category (read from Sanity), written to public/og. The categories that have
-// one are listed in lib/og-categories.json; others use the site's image. Run
-// `pnpm og:build` after adding a guide or category or changing a title,
-// commit the files, and bump OG_VERSION in lib/og.ts when an existing image
-// changes. Text is laid out by satori and rasterised by resvg: no browser, and
+// one are listed in lib/og-versions.json; others use the site's image. Run
+// `pnpm og:build` after adding a guide or category or changing a title and
+// commit the files: each image's URL carries a hash of the file, so a changed
+// image gets a new address. Text is laid out by satori and rasterised by resvg: no browser, and
 // nothing runs on the Worker.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -11,6 +11,7 @@ import { createClient } from "@sanity/client";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import { GUIDES } from "../lib/content/guides.ts";
+import { ogVersions } from "./og-versions.mjs";
 
 const require = createRequire(import.meta.url);
 const root = new URL("..", import.meta.url);
@@ -126,8 +127,5 @@ for (const [key, heading, path] of PAGES) {
   const png = new Resvg(svg, { fitTo: { mode: "width", value: WIDTH } }).render().asPng();
   await writeFile(new URL(`${key}.png`, out), png);
 }
-await writeFile(
-  new URL("lib/og-categories.json", root),
-  `${JSON.stringify(categories.map((c) => c.slug), null, 2)}\n`,
-);
+await writeFile(new URL("lib/og-versions.json", root), await ogVersions());
 console.log(`${PAGES.length} share images written to public/og`);
