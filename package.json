@@ -25,6 +25,8 @@
     "cf:typegen": "wrangler types --env-interface CloudflareEnv",
     "og:build": "tsx --env-file-if-exists=.env.local scripts/og-images.mjs",
     "og:versions": "node scripts/og-versions.mjs",
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "seo:report": "node scripts/search-report.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "wrangler d1 migrations apply resource-base --local",
     "db:migrate:remote": "wrangler d1 migrations apply resource-base --remote"

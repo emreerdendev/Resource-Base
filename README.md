@@ -161,6 +161,22 @@ A few dashboard steps lock the site down further against bot abuse and spam:
 
 5. **www → apex.** Add a **Rules → Redirect Rules** rule (`www.resource-base.com/*` → `https://resource-base.com/${1}`, 301). It runs before the Worker, so those requests cost nothing; the middleware redirect is only a fallback.
 
+### Search checks
+
+`/sitemap.xml` is an index of one sitemap per page template (`/sitemap-pages.xml`, `-resources`, `-companies`, `-categories`); submit the index and each file in Search Console and Bing Webmaster Tools so their reports can be filtered per template.
+
+```bash
+pnpm seo:audit                  # crawl every sitemap URL on the live site (status, canonical, noindex, H1, titles, orphans, depth…)
+pnpm seo:audit -- --external    # also check outside links (report only)
+pnpm seo:report summary         # Search Console, last 28 days vs the 28 before, by template
+pnpm seo:report opportunities   # position 5–20, many impressions, few clicks
+pnpm seo:report intents         # long-tail, question, comparison, branded… queries
+pnpm seo:report bing            # Bing traffic, queries and crawl
+pnpm og:versions                # after replacing public/og.png by hand
+```
+
+`seo:report` reads its credentials from `~/.config/seo` (a read-only Google OAuth token and a Bing Webmaster API key), never from the repo.
+
 ## Disclaimer
 
 Resource Base is an independent directory. Listed resources are the property of their respective owners and are linked for discovery; inclusion does not imply any affiliation or endorsement. Company information is compiled from public sources, may be out of date, and does not mean a company is currently hiring — companies can request corrections or removal at any time.
