@@ -4,8 +4,8 @@ import { LegalPage } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Resource Base collects, uses and protects your data.",
-  ...shareMeta("Privacy Policy", "How Resource Base collects, uses and protects your data.", "/privacy"),
+  description: "How Resource Base collects, uses and protects your data: what an account stores, cookies and analytics, CVs, third parties, retention and your rights.",
+  ...shareMeta("Privacy Policy", "How Resource Base collects, uses and protects your data: what an account stores, cookies and analytics, CVs, third parties, retention and your rights.", "/privacy"),
 };
 
 export default function PrivacyPage() {

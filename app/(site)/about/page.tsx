@@ -5,7 +5,7 @@ import { aboutEn } from "@/lib/content/about/en";
 import { ogImage, shareMeta } from "@/lib/og";
 import { organization, person, webPage } from "@/lib/schema";
 
-const DESCRIPTION = "What Resource Base is, how it works and who makes it.";
+const DESCRIPTION = "What Resource Base is: a free, community-maintained directory of resources, companies and CVs. How it works, who makes it and how to contribute.";
 
 export const metadata: Metadata = {
   title: "About",

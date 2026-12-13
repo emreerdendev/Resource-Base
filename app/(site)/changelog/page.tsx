@@ -5,7 +5,7 @@ import { formatDate } from "@/lib/format-date";
 import { ogImage, shareMeta } from "@/lib/og";
 import { person, webPage } from "@/lib/schema";
 
-const DESCRIPTION = "What’s new on Resource Base.";
+const DESCRIPTION = "What’s new on Resource Base: new features, fixes and changes to the directory of resources, companies and CVs, with the newest first.";
 
 export const metadata: Metadata = {
   title: "Changelog",

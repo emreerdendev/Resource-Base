@@ -7,7 +7,7 @@ import { sanityFetch } from "@/sanity/lib/fetch";
 import { allCategoriesQuery } from "@/sanity/lib/queries";
 import type { Category } from "@/lib/types";
 
-const DESCRIPTION = "Browse every category in the directory.";
+const DESCRIPTION = "Browse every category in the Resource Base directory, from AI tools and APIs to fonts, icons and courses, with the number of resources in each.";
 
 export const metadata: Metadata = {
   title: "Categories",
