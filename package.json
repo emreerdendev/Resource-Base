@@ -57,7 +57,7 @@
   "devDependencies": {
     "@fontsource/inter": "^5.3.0",
     "@resvg/resvg-js": "^2.6.2",
-    "@sanity/vision": "^5.31.2",
+    "@sanity/vision": "^6.28.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/mdast": "^4.0.4",
     "@types/node": "^20.19.43",
@@ -69,7 +69,7 @@
     "eslint-config-next": "16.4.6",
     "mdast-util-to-string": "^4.0.0",
     "remark-parse": "^11.0.0",
-    "sanity": "^5.31.2",
+    "sanity": "^6.28.2",
     "satori": "^0.63.2",
     "shadcn": "^4.23.1",
     "styled-components": "^6.7.0",
@@ -84,7 +84,12 @@
       "js-yaml@>=3 <3.15.2": "^3.15.2",
       "terser@>=5 <5.51.3": "^5.51.3",
       "ws@>=8 <8.23.0": "^8.23.0",
-      "satori>fflate": "^0.7.5"
+      "satori>fflate": "^0.7.5",
+      "minimatch@>=11.0.6 <11.0.10": "^11.0.10",
+      "@oclif/core>minimatch": "^11.0.10",
+      "skills>tar": "^8.1.2",
+      "smol-toml@<1.9.0": "^1.9.1",
+      "@esbuild-kit/core-utils>esbuild": "^0.25.0"
     }
   }
 }
